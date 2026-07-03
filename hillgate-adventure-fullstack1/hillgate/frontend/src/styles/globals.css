@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ─────────────────────────────────────── */
+:root {
+  --forest:   #1A3A2A;
+  --forest-l: #2D5A3D;
+  --forest-d: #0F2219;
+  --amber:    #C8842A;
+  --amber-l:  #D9973D;
+  --amber-d:  #9A6118;
+  --cream:    #F5F0E8;
+  --cream-d:  #E8E0D0;
+  --stone:    #8A8070;
+  --stone-l:  #A89E8E;
+  --charcoal: #0F1A14;
+  --charcoal-l:#1A2E1E;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-card:    0 1px 3px rgba(15,26,20,.08), 0 4px 12px rgba(15,26,20,.06);
+  --shadow-card-lg: 0 4px 20px rgba(15,26,20,.12), 0 12px 40px rgba(15,26,20,.08);
+  --shadow-amber:   0 4px 14px rgba(200,132,42,.35);
+
+  --transition: all 0.2s ease;
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  @apply bg-cream text-charcoal font-sans antialiased;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ──────────────────────────────────────── */
+h1, h2, h3, h4, h5 { @apply tracking-tight; }
+
+/* ── Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-cream-dark; }
+::-webkit-scrollbar-thumb { @apply bg-stone rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-forest; }
+
+/* ── Focus ring ─────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Selection ──────────────────────────────────────── */
+::selection { background: rgba(200,132,42,.25); color: var(--charcoal); }
+
+/* ── Components ─────────────────────────────────────── */
+@layer components {
+  /* BUTTONS */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm
+           text-sm font-semibold tracking-wide transition-all duration-200
+           cursor-pointer select-none border-0 outline-none;
+  }
+  .btn:disabled { @apply opacity-50 cursor-not-allowed; }
+
+  .btn-primary {
+    @apply btn bg-amber text-white;
+  }
+  .btn-primary:not(:disabled):hover {
+    @apply bg-amber-light shadow-amber -translate-y-px;
+  }
+
+  .btn-outline {
+    @apply btn bg-transparent border border-amber text-amber;
+  }
+  .btn-outline:not(:disabled):hover { @apply bg-amber text-white; }
+
+  .btn-ghost {
+    @apply btn bg-white/10 text-white border border-white/20;
+  }
+  .btn-ghost:not(:disabled):hover { @apply bg-white/20; }
+
+  .btn-danger {
+    @apply btn bg-red-50 text-red-700 border border-red-200;
+  }
+  .btn-danger:not(:disabled):hover { @apply bg-red-100; }
+
+  .btn-stone {
+    @apply btn bg-cream-dark text-stone;
+  }
+  .btn-stone:not(:disabled):hover { @apply bg-stone text-white; }
+
+  .btn-sm { @apply btn px-3 py-1.5 text-xs; }
+  .btn-lg { @apply btn px-7 py-3.5 text-base; }
+
+  /* CARDS */
+  .card {
+    @apply bg-white rounded-lg shadow-card border border-cream-dark overflow-hidden transition-all duration-200;
+  }
+  .card:hover { @apply shadow-card-lg -translate-y-0.5; }
+
+  /* FORM */
+  .input {
+    @apply w-full px-3.5 py-2.5 bg-white border border-cream-dark rounded-sm
+           text-sm text-charcoal placeholder-stone/60
+           transition-all duration-200 outline-none;
+  }
+  .input:focus { @apply border-amber ring-2 ring-amber/10; }
+  .input:disabled { @apply bg-cream opacity-60 cursor-not-allowed; }
+
+  .label {
+    @apply block text-xs font-bold uppercase tracking-widest text-stone mb-1.5;
+  }
+
+  .select {
+    @apply input cursor-pointer appearance-none bg-no-repeat pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%238A8070' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-size: 1rem 1rem;
+  }
+
+  /* BADGE */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide;
+  }
+  .badge-amber  { @apply badge bg-amber/15 text-amber-dark; }
+  .badge-green  { @apply badge bg-green-100 text-green-800; }
+  .badge-red    { @apply badge bg-red-100 text-red-700; }
+  .badge-stone  { @apply badge bg-cream-dark text-stone; }
+  .badge-forest { @apply badge bg-forest text-cream; }
+
+  /* SECTION EYEBROW */
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.3em] text-amber;
+  }
+
+  /* DIVIDER */
+  .slash-rule {
+    @apply w-9 h-[3px] bg-amber my-3;
+  }
+
+  /* TABLE */
+  .data-table { @apply w-full border-collapse text-sm; }
+  .data-table th {
+    @apply px-3 py-2.5 text-left text-xs font-bold uppercase tracking-widest text-stone
+           border-b-2 border-cream-dark bg-cream;
+  }
+  .data-table td { @apply px-3 py-2.5 border-b border-cream-dark align-middle; }
+  .data-table tbody tr:hover { @apply bg-cream/60; }
+
+  /* MODAL OVERLAY */
+  .modal-overlay {
+    @apply fixed inset-0 bg-charcoal/60 z-50 flex items-center justify-center p-4
+           backdrop-blur-sm;
+  }
+  .modal-box {
+    @apply bg-white rounded-xl shadow-card-lg w-full max-w-md
+           animate-fade-up overflow-hidden;
+  }
+  .modal-header {
+    @apply bg-charcoal px-6 py-4 flex justify-between items-center;
+  }
+
+  /* SECTION PAGE HERO */
+  .page-hero {
+    @apply bg-charcoal py-10 relative overflow-hidden;
+  }
+  .page-hero::before {
+    content: '';
+    @apply absolute inset-0 bg-hero-pattern opacity-100;
+  }
+  .page-hero-inner { @apply container relative z-10; }
+
+  /* LOADING SKELETON */
+  .skeleton {
+    @apply bg-cream-dark rounded animate-shimmer;
+    background: linear-gradient(90deg, #E8E0D0 25%, #F5F0E8 50%, #E8E0D0 75%);
+    background-size: 200% 100%;
+  }
+}
+
+/* ── Utilities ───────────────────────────────────────── */
+@layer utilities {
+  .container { @apply max-w-6xl mx-auto px-5; }
+  .text-balance { text-wrap: balance; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  /* Diagonal stripe */
+  .stripe-bg {
+    background: repeating-linear-gradient(
+      135deg,
+      rgba(200,132,42,.04) 0,
+      rgba(200,132,42,.04) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+  }
+}
